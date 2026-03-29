@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { PollService } from '../poll';
 
 @Component({
   selector: 'app-poll',
@@ -6,4 +7,9 @@ import { Component } from '@angular/core';
   templateUrl: './poll.html',
   styleUrl: './poll.css',
 })
-export class Poll {}
+export class Poll {
+  constructor(private pollService: PollService) { }
+
+  loadPolls(){
+  }
+}

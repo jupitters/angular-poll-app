@@ -13,6 +13,7 @@ import { CommonModule, NgForOf } from '@angular/common';
 })
 export class PollComponent implements OnInit {
   newPoll: Poll = {
+    id: 0,
     question: '',
     options: [
       {voteOption: '', voteCount: 0},
@@ -52,6 +53,7 @@ export class PollComponent implements OnInit {
 
   resetPoll(){
     this.newPoll = {
+      id: 0,
       question: '',
       options: [
         {voteOption: '', voteCount: 0},
@@ -62,9 +64,11 @@ export class PollComponent implements OnInit {
 
   vote(pollId: number, optionIndex: number){
     this.pollService.vote(pollId, optionIndex).subscribe({
-      next: (createdPoll) => {
-        this.polls.push(createdPoll);
-        this.resetPoll();
+      next: () => {
+        const poll = this.polls.find(p => p.id === pollId);
+        if (poll){
+          poll.options[optionIndex].voteCount++;
+        }
       },
       error: (error) => {
         console.log(error)

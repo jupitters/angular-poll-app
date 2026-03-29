@@ -39,6 +39,17 @@ export class PollComponent implements OnInit {
     });
   }
 
+  createPoll(){
+    this.pollService.createPoll(this.newPoll).subscribe({
+      next: (createdPoll) => {
+        this.polls.push(createdPoll);
+      },
+      error: (error) => {
+        console.log(error)
+      }
+    });
+  }
+
   trackByIndex(index: number): number{
     return index;
   }

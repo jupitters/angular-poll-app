@@ -38,6 +38,10 @@ export class PollComponent implements OnInit {
     });
   }
 
+  addOption(){
+
+  }
+
   createPoll(){
     this.pollService.createPoll(this.newPoll).subscribe({
       next: (createdPoll) => {

@@ -13,7 +13,6 @@ import { CommonModule, NgForOf } from '@angular/common';
 })
 export class PollComponent implements OnInit {
   newPoll: Poll = {
-    id: 0,
     question: '',
     options: [
       {voteOption: '', voteCount: 0},
@@ -53,7 +52,6 @@ export class PollComponent implements OnInit {
 
   resetPoll(){
     this.newPoll = {
-      id: 0,
       question: '',
       options: [
         {voteOption: '', voteCount: 0},

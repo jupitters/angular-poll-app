@@ -6,6 +6,7 @@
   <div class="options-container mb-3">
     <div *ngFor="let option of newPoll.options; let i = index; track: trackByIndex;" class="input-group mb-2">
       <input [(ngModel)]="option.voteOption" placeholder="Option" class="form-control" required />
+      <button *ngIf="newPoll.options.length > 2" (click)="newPoll.options.splice(i, 1)" class="btn btn-danger">Remove</button>
     </div>
   </div>
   <button (click)="addOption()" class="btn btn-primary">Add Another Poll</button>

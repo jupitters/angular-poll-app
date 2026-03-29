@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-poll',
+  standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './poll.html',
   styleUrl: './poll.css',

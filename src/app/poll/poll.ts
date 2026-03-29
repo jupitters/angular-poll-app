@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PollService } from '../poll';
 import { Poll } from '../poll.models';
 
@@ -8,10 +8,14 @@ import { Poll } from '../poll.models';
   templateUrl: './poll.html',
   styleUrl: './poll.css',
 })
-export class PollComponent {
+export class PollComponent implements OnInit {
   polls: Poll[] = [];
 
   constructor(private pollService: PollService) { }
+
+  ngOnInit(): void {
+    this.loadPolls();
+  }
 
   loadPolls(){
     this.pollService.getPolls().subscribe({

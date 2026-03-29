@@ -3,6 +3,11 @@
   <div class="mb-3">
     <input [(ngModel)]="newPoll.question" placeholder="Poll Question" class="form-control" required />
   </div>
+  <div class="options-container mb-3">
+    <div *ngFor="let option of newPoll.options; let i = index; track: trackByIndex;" class="input-group mb-2">
+      <input [(ngModel)]="option.voteOption" placeholder="Option" class="form-control" required />
+    </div>
+  </div>
   <h2 class="mt-4 text-center">Available Polls:</h2>
   <div class="polls-list">
     <div *ngFor="let poll of polls" class="border rounded p-3 mb-3">

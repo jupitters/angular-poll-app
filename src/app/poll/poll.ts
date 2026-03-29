@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { PollService } from '../poll';
 import { Poll } from '../poll.models';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgForOf } from '@angular/common';
 
 @Component({
   selector: 'app-poll',
@@ -37,5 +37,9 @@ export class PollComponent implements OnInit {
         console.error(error);
       }
     });
+  }
+
+  trackByIndex(index: number): number{
+    return index;
   }
 }

@@ -8,7 +8,7 @@
       <input [(ngModel)]="option.voteOption" placeholder="Option" class="form-control" required />
     </div>
   </div>
-  <button (click)="createPoll()" class="btn btn-primary"></button>
+  <button (click)="createPoll()" class="btn btn-primary">Create Poll</button>
   <h2 class="mt-4 text-center">Available Polls:</h2>
   <div class="polls-list">
     <div *ngFor="let poll of polls" class="border rounded p-3 mb-3">

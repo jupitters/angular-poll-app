@@ -42,11 +42,22 @@ export class PollComponent implements OnInit {
     this.pollService.createPoll(this.newPoll).subscribe({
       next: (createdPoll) => {
         this.polls.push(createdPoll);
+        this.resetPoll();
       },
       error: (error) => {
         console.log(error)
       }
     });
+  }
+
+  resetPoll(){
+    this.newPoll = {
+      question: '',
+      options: [
+        {voteOption: '', voteCount: 0},
+        {voteOption: '', voteCount: 0}
+      ]
+    }
   }
 
   trackByIndex(index: number): number{

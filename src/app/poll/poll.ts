@@ -60,6 +60,18 @@ export class PollComponent implements OnInit {
     }
   }
 
+  vote(pollId: number, optionIndex: number){
+    this.pollService.vote(pollId, optionIndex).subscribe({
+      next: (createdPoll) => {
+        this.polls.push(createdPoll);
+        this.resetPoll();
+      },
+      error: (error) => {
+        console.log(error)
+      }
+    })
+  }
+
   trackByIndex(index: number): number{
     return index;
   }

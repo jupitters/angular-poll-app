@@ -9,7 +9,7 @@ import { Poll } from '../poll.models';
   styleUrl: './poll.css',
 })
 export class PollComponent {
-  polls: Poll = [];
+  polls: Poll[] = [];
 
   constructor(private pollService: PollService) { }
 
@@ -21,6 +21,6 @@ export class PollComponent {
       error: (error) => {
         console.error(error);
       }
-    })
+    });
   }
 }
